@@ -18,7 +18,6 @@
       --text-muted: #8b95a1;
       --border: #e5e8eb;
       --primary: #2563eb;
-      --primary-soft: #eff6ff;
       --warn-bg: #fff8eb;
       --warn-border: #fde68a;
       --warn-text: #92400e;
@@ -50,93 +49,20 @@
     /* 상단 타이틀 영역 */
     .header {
       background: var(--surface);
-      padding: 20px 18px 14px;
+      padding: 18px 18px 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    .header-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
     .header h1 {
-      margin: 0 0 6px;
+      margin: 0;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .header p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-sub);
-    }
-
-    /* 제주 전지역 최상단 고정 요약 카드 */
-    .jeju-hero {
-      margin: 12px 16px 0;
-      padding: 14px 15px;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1.5px solid #bfdbfe;
-      border-radius: 14px;
-    }
-
-    .jeju-hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .jeju-hero-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #1e3a8a;
-    }
-
-    .jeju-hero-price {
-      flex: 0 0 auto;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      background: #2563eb;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .jeju-hero-desc {
-      font-size: 12.5px;
-      color: #1e40af;
-      line-height: 1.5;
-    }
-
-    .jeju-sub-fees {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .jeju-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      color: #1e3a8a;
-    }
-
     /* 지번 주소 전용 안내 박스 */
     .notice-box {
-      margin: 10px 16px 4px;
+      margin: 12px 16px 4px;
       padding: 11px 14px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -264,7 +190,6 @@
     /* 결과 상태 표시줄 */
     .status-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       padding: 12px 18px 8px;
       font-size: 12.5px;
@@ -423,27 +348,8 @@
 <body>
   <div class="container">
     <header class="header">
-      <span class="header-badge">배송 안내</span>
       <h1>제주 및 도서산간 추가운임 안내</h1>
-      <p>아래 목록에 해당하는 지역은 기본 배송비 외 추가운임이 부과됩니다.</p>
     </header>
-
-    <!-- 제주 전지역 기본 운임 최상단 안내 -->
-    <section class="jeju-hero">
-      <div class="jeju-hero-top">
-        <span class="jeju-hero-title">제주 전지역 기본 추가운임</span>
-        <span class="jeju-hero-price">+2,000원</span>
-      </div>
-      <div class="jeju-hero-desc">
-        제주시·서귀포시 등 <b>제주 전지역</b>은 기본 <b>+2,000원</b>이 적용되며,<br />
-        아래 <b>제주 일부 도서 지역</b>은 별도 추가운임이 부과됩니다.
-      </div>
-      <div class="jeju-sub-fees">
-        <span class="jeju-pill">우도면 +3,000원</span>
-        <span class="jeju-pill">가파리·마라리 +5,000원</span>
-        <span class="jeju-pill">추자면 +6,000원</span>
-      </div>
-    </section>
 
     <div class="notice-box">
       <strong>※ 지번 주소 기준으로만 검색 가능합니다</strong>
@@ -473,7 +379,6 @@
 
     <div class="status-bar">
       <span id="resultCount">전체 <strong>0</strong>개 지역</span>
-      <span>목록 외 내륙 지역은 추가운임 없음</span>
     </div>
 
     <main class="list-wrap" id="listWrap"></main>
@@ -814,9 +719,7 @@
         isJejuBase,
         sido: parts[0],
         addr,
-        displayAddr: isJejuBase
-          ? "제주특별자치도 전지역 (우도·가파·마라·추자 제외)"
-          : addr,
+        displayAddr: isJejuBase ? "제주특별자치도 전지역" : addr,
         fee,
         norm: isJejuBase
           ? normalizeText("제주특별자치도 제주시 서귀포시 전지역")
@@ -898,9 +801,9 @@
             return `
               <div class="item-card jeju-base-card">
                 <div class="item-info">
-                  <span class="item-sido">제주특별자치도 · 전지역 기본</span>
+                  <span class="item-sido">제주특별자치도</span>
                   <div class="item-addr">${highlightAddress(item.displayAddr, rawTokens)}</div>
-                  <div class="item-sub">우도면·가파리·마라리·추자면은 별도 운임 적용</div>
+                  <div class="item-sub">❗우도·가파·마라·추자 별도 운임 적용</div>
                 </div>
                 <span class="fee-badge fee-${item.fee}">${feeText}</span>
               </div>
