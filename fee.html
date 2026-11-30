@@ -60,27 +60,20 @@
       letter-spacing: -0.02em;
     }
 
-    /* 지번 주소 전용 안내 박스 */
+    /* 우편번호 기준 안내 박스 */
     .notice-box {
       margin: 12px 16px 4px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       border-radius: 12px;
-      font-size: 12.5px;
+      font-size: 12.8px;
       color: var(--warn-text);
+      line-height: 1.5;
     }
 
     .notice-box strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 3px;
-    }
-
-    .notice-example {
-      margin-top: 4px;
-      font-size: 12px;
-      color: #b45309;
+      font-weight: 700;
     }
 
     /* 상단 고정 검색 영역 */
@@ -230,27 +223,59 @@
       flex: 1;
     }
 
-    .item-sido {
+    /* 우편번호 강조 헤더 */
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .item-postcode {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .item-sido-tag {
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-sub);
+      background: #f2f4f6;
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .item-addr-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    /* 제주 기본 카드 전용 텍스트 */
+    .jeju-base-card .item-sido {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2563eb;
       margin-bottom: 2px;
     }
 
-    .jeju-base-card .item-sido {
-      color: #2563eb;
+    .jeju-base-card .item-addr {
+      font-size: 15px;
       font-weight: 700;
-    }
-
-    .item-addr {
-      font-size: 14.5px;
-      font-weight: 600;
       color: var(--text);
       line-height: 1.38;
     }
 
-    .item-sub {
+    .jeju-base-card .item-sub {
       margin-top: 3px;
       font-size: 11.5px;
       color: #3b82f6;
@@ -264,7 +289,7 @@
       border-radius: 3px;
     }
 
-    /* 6단계 금액별 배지 색상 */
+    /* 금액별 배지 색상 */
     .fee-badge {
       flex: 0 0 auto;
       font-size: 13.5px;
@@ -272,17 +297,18 @@
       padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .fee-2000 { background: #eef6ff; color: #1d4ed8; }
-    .fee-3000 { background: #ecfeff; color: #0e7490; }
-    .fee-3500 { background: #ecfdf5; color: #047857; }
-    .fee-4000 { background: #fffbeb; color: #b45309; }
-    .fee-5000 { background: #fff4e5; color: #c2410c; }
-    .fee-6000 { background: #fef2f2; color: #b91c1c; }
+    .fee-tier-1 { background: #eef6ff; color: #1d4ed8; } /* ~2,000원 */
+    .fee-tier-2 { background: #ecfeff; color: #0e7490; } /* ~3,000원 */
+    .fee-tier-3 { background: #ecfdf5; color: #047857; } /* ~3,500원 */
+    .fee-tier-4 { background: #fffbeb; color: #b45309; } /* ~4,000원 */
+    .fee-tier-5 { background: #fff4e5; color: #c2410c; } /* ~5,000원 */
+    .fee-tier-6 { background: #fef2f2; color: #b91c1c; } /* 6,000원 이상 */
 
-    /* 검색 결과 없음 상태 */
-    .empty-state {
+    /* 로딩 / 오류 / 검색 결과 없음 상태 */
+    .state-box {
       display: none;
       margin: 12px 16px;
       padding: 32px 18px;
@@ -292,21 +318,33 @@
       text-align: center;
     }
 
-    .empty-state.visible {
+    .state-box.visible {
       display: block;
     }
 
-    .empty-title {
+    .state-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
     }
 
-    .empty-desc {
+    .state-desc {
       font-size: 13px;
       color: var(--text-sub);
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    .retry-btn {
+      margin-top: 14px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* 하단 안내 문구 */
@@ -316,7 +354,7 @@
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     /* 맨 위로 플로팅 버튼 */
@@ -352,9 +390,8 @@
     </header>
 
     <div class="notice-box">
-      <strong>※ 지번 주소 기준으로만 검색 가능합니다</strong>
-      도로명 주소(○○로, ○○길)는 조회되지 않습니다. <b>지번 주소의 읍·면·동·리 또는 섬 이름</b>으로 검색해 주세요.
-      <div class="notice-example">예) 제주, 우도면, 삼산면, 거문리, 욕지면, 울릉읍, 풍도동</div>
+      상세지역 관계없이 <strong>일치하는 우편번호 기준</strong>으로 추가운임 발생합니다.<br />
+      잘못 부여된 운임이라 생각되면 채팅문의 부탁드립니다.
     </div>
 
     <div class="search-sticky">
@@ -366,7 +403,7 @@
         <input
           type="search"
           id="searchInput"
-          placeholder="지번 주소 입력 (예: 제주, 우도면, 거문리, 울릉읍)"
+          placeholder="우편번호 5자리로 검색해 주세요 (예: 23100, 59137)"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
@@ -378,287 +415,73 @@
     </div>
 
     <div class="status-bar">
-      <span id="resultCount">전체 <strong>0</strong>개 지역</span>
+      <span id="resultCount">불러오는 중...</span>
     </div>
 
     <main class="list-wrap" id="listWrap"></main>
 
-    <div class="empty-state" id="emptyState">
-      <div class="empty-title">일치하는 도서산간 지역이 없습니다</div>
-      <div class="empty-desc">
-        추가운임이 부과되지 않는 일반 배송 지역이거나,<br />
-        도로명 주소를 입력하셨을 수 있습니다.<br />
-        <b>지번 주소(읍·면·동·리)</b>로 다시 한번 확인해 주세요.
+    <div class="state-box visible" id="loadingState">
+      <div class="state-title">운임 목록을 불러오는 중입니다</div>
+      <div class="state-desc">잠시만 기다려 주세요.</div>
+    </div>
+
+    <div class="state-box" id="errorState">
+      <div class="state-title">운임 데이터를 불러오지 못했습니다</div>
+      <div class="state-desc">
+        네트워크 상태를 확인한 뒤 다시 시도해 주세요.<br />
+        (같은 폴더에 <b>surcharges.csv</b> 파일이 있는지 확인해 주세요.)
+      </div>
+      <button type="button" class="retry-btn" id="retryBtn">다시 불러오기</button>
+    </div>
+
+    <div class="state-box" id="emptyState">
+      <div class="state-title">일치하는 도서산간 우편번호가 없습니다</div>
+      <div class="state-desc">
+        추가운임이 부과되지 않는 일반 배송 지역입니다.<br />
+        우편번호 5자리를 정확히 입력했는지 다시 한번 확인해 주세요.
       </div>
     </div>
 
     <footer class="footer-note">
+      · 표시된 도로명 주소는 해당 우편번호의 대표 지역이며, 같은 우편번호 내 모든 주소에 동일 운임이 적용됩니다.<br />
       · 제주 전지역은 기본 +2,000원이며, 제주 일부 도서(우도·가파·마라·추자)는 별도 운임이 적용됩니다.<br />
-      · 목록에 없는 일반 내륙 지역은 별도 추가운임이 발생하지 않습니다.<br />
       · 합배송(기존 주문과 묶음 배송) 건은 추가운임이 중복 청구되지 않습니다.<br />
-      · 실제 주문서 작성 시 입력하신 배송지 기준으로 최종 운임이 자동 반영됩니다.
+      · 실제 주문서 작성 시 입력하신 우편번호 기준으로 최종 운임이 자동 반영됩니다.
     </footer>
   </div>
 
   <button type="button" id="topBtn" aria-label="맨 위로 이동">↑</button>
 
   <script>
-    // 고객 실제 부담 기준 정제 데이터 (택배사 원금 - 1,000원 / 중복 우편번호 통합 471개 지역)
-    const SURCHARGE_LIST = [
-      ["제주특별자치도",2000],
-      ["제주특별자치도 서귀포시 대정읍 가파리",5000],["제주특별자치도 서귀포시 대정읍 마라리",5000],
-      ["제주특별자치도 제주시 우도면",3000],["제주특별자치도 제주시 우도면 서광리",3000],
-      ["제주특별자치도 제주시 우도면 오봉리",3000],["제주특별자치도 제주시 우도면 조일리",3000],
-      ["제주특별자치도 제주시 우도면 천진리",3000],["제주특별자치도 제주시 추자면",6000],
-      ["제주특별자치도 제주시 추자면 대서리",6000],["제주특별자치도 제주시 추자면 묵리",6000],
-      ["제주특별자치도 제주시 추자면 신양리",6000],["제주특별자치도 제주시 추자면 영흥리",6000],
-      ["제주특별자치도 제주시 추자면 예초리",6000],
-      ["인천광역시 강화군 삼산면",3500],["인천광역시 강화군 삼산면 매음리",3500],
-      ["인천광역시 강화군 삼산면 미법리",3500],["인천광역시 강화군 삼산면 서검리",3500],
-      ["인천광역시 강화군 삼산면 석모리",3500],["인천광역시 강화군 서도면",3500],
-      ["인천광역시 강화군 서도면 말도리",3500],["인천광역시 강화군 서도면 볼음도리",3500],
-      ["인천광역시 강화군 서도면 아차도리",3500],["인천광역시 강화군 서도면 주문도리",3500],
-      ["인천광역시 옹진군 대청면",5000],["인천광역시 옹진군 대청면 대청리",5000],
-      ["인천광역시 옹진군 대청면 소청리",5000],["인천광역시 옹진군 덕적면",5000],
-      ["인천광역시 옹진군 덕적면 굴업리",5000],["인천광역시 옹진군 덕적면 문갑리",5000],
-      ["인천광역시 옹진군 덕적면 백아리",5000],["인천광역시 옹진군 덕적면 북리",5000],
-      ["인천광역시 옹진군 덕적면 서포리",5000],["인천광역시 옹진군 덕적면 소야리",5000],
-      ["인천광역시 옹진군 덕적면 울도리",5000],["인천광역시 옹진군 덕적면 진리",5000],
-      ["인천광역시 옹진군 백령면",5000],["인천광역시 옹진군 백령면 가을리",5000],
-      ["인천광역시 옹진군 백령면 남포리",5000],["인천광역시 옹진군 백령면 북포리",5000],
-      ["인천광역시 옹진군 백령면 연화리",5000],["인천광역시 옹진군 백령면 진촌리",5000],
-      ["인천광역시 옹진군 북도면",5000],["인천광역시 옹진군 북도면 장봉리",5000],
-      ["인천광역시 옹진군 연평면",5000],["인천광역시 옹진군 연평면 남부리",5000],
-      ["인천광역시 옹진군 연평면 동부리",5000],["인천광역시 옹진군 연평면 서부리",5000],
-      ["인천광역시 옹진군 연평면 소연평리",5000],["인천광역시 옹진군 연평면 중부리",5000],
-      ["인천광역시 옹진군 자월면",5000],["인천광역시 옹진군 자월면 승봉리",5000],
-      ["인천광역시 옹진군 자월면 이작리",5000],["인천광역시 옹진군 자월면 자월리",5000],
-      ["경기도 안산시 단원구 풍도동",5000],
-      ["충청남도 보령시 오천면 고대도리",4000],["충청남도 보령시 오천면 녹도리",6000],
-      ["충청남도 보령시 오천면 녹도리 호도",4000],["충청남도 보령시 오천면 삽시도리",4000],
-      ["충청남도 보령시 오천면 외연도리",4000],["충청남도 보령시 오천면 장고도리",4000],
-      ["충청남도 보령시 오천면 효자도리",4000],["충청남도 보령시 오천면 효자도리 소도",4000],
-      ["충청남도 보령시 오천면 효자도리 월도",4000],["충청남도 보령시 오천면 효자도리 육도",4000],
-      ["충청남도 보령시 오천면 효자도리 추도",4000],["충청남도 보령시 오천면 효자도리 허육도",4000],
-      ["충청남도 태안군 근흥면 가의도리",4000],
-      ["전라북도 군산시 옥도면 개야도리",4000],["전라북도 군산시 옥도면 개야도리 개야도",4000],
-      ["전라북도 군산시 옥도면 개야도리 죽도",4000],["전라북도 군산시 옥도면 관리도리",4000],
-      ["전라북도 군산시 옥도면 말도리",4000],["전라북도 군산시 옥도면 말도리 말도",4000],
-      ["전라북도 군산시 옥도면 말도리 명도",4000],["전라북도 군산시 옥도면 말도리 방축도",4000],
-      ["전라북도 군산시 옥도면 비안도리",4000],["전라북도 군산시 옥도면 비안도리 두리도",4000],
-      ["전라북도 군산시 옥도면 비안도리 비안도",4000],["전라북도 군산시 옥도면 어청도리",4000],
-      ["전라북도 군산시 옥도면 연도리",4000],["전라북도 부안군 위도면",4000],
-      ["전라북도 부안군 위도면 거륜리",4000],["전라북도 부안군 위도면 대리",4000],
-      ["전라북도 부안군 위도면 상왕등리",4000],["전라북도 부안군 위도면 식도리",4000],
-      ["전라북도 부안군 위도면 정금리",4000],["전라북도 부안군 위도면 진리",4000],
-      ["전라북도 부안군 위도면 치도리",4000],["전라북도 부안군 위도면 하왕등리",4000],
-      ["전라남도 고흥군 도양읍 봉암리 상화도",4000],["전라남도 고흥군 도양읍 봉암리 하화도",4000],
-      ["전라남도 고흥군 도양읍 시산리",4000],["전라남도 고흥군 봉래면 사양리",4000],
-      ["전라남도 목포시 달동",5000],["전라남도 목포시 율도동",5000],
-      ["전라남도 신안군 도초면",6000],["전라남도 신안군 도초면 고란리",6000],
-      ["전라남도 신안군 도초면 라박포리",6000],["전라남도 신안군 도초면 만년리",6000],
-      ["전라남도 신안군 도초면 명당리",6000],["전라남도 신안군 도초면 발매리",6000],
-      ["전라남도 신안군 도초면 수다리",6000],["전라남도 신안군 도초면 수항리",6000],
-      ["전라남도 신안군 도초면 오류리",6000],["전라남도 신안군 도초면 외남리",6000],
-      ["전라남도 신안군 도초면 우이도리",6000],["전라남도 신안군 도초면 우이도리 돈목리",6000],
-      ["전라남도 신안군 도초면 우이도리 동리도",6000],["전라남도 신안군 도초면 우이도리 서리도",6000],
-      ["전라남도 신안군 도초면 우이도리 성촌",6000],["전라남도 신안군 도초면 이곡리",6000],
-      ["전라남도 신안군 도초면 죽연리",6000],["전라남도 신안군 도초면 지남리",6000],
-      ["전라남도 신안군 도초면 화도리",6000],["전라남도 신안군 비금면",6000],
-      ["전라남도 신안군 비금면 가산리",6000],["전라남도 신안군 비금면 고서리",6000],
-      ["전라남도 신안군 비금면 광대리",6000],["전라남도 신안군 비금면 구림리",6000],
-      ["전라남도 신안군 비금면 내월리",6000],["전라남도 신안군 비금면 덕산리",6000],
-      ["전라남도 신안군 비금면 도고리",6000],["전라남도 신안군 비금면 수대리",6000],
-      ["전라남도 신안군 비금면 수치리",6000],["전라남도 신안군 비금면 신원리",6000],
-      ["전라남도 신안군 비금면 용소리",6000],["전라남도 신안군 비금면 죽림리",6000],
-      ["전라남도 신안군 비금면 지당리",6000],["전라남도 신안군 신의면",6000],
-      ["전라남도 신안군 신의면 고평사도리",6000],["전라남도 신안군 신의면 상태동리",6000],
-      ["전라남도 신안군 신의면 상태서리",6000],["전라남도 신안군 신의면 상태서리 기도",6000],
-      ["전라남도 신안군 신의면 하태동리",6000],["전라남도 신안군 신의면 하태서리",6000],
-      ["전라남도 신안군 안좌면 반월리",6000],["전라남도 신안군 안좌면 우목리",6000],
-      ["전라남도 신안군 안좌면 전진리",6000],["전라남도 신안군 암태면",6000],
-      ["전라남도 신안군 암태면 기동리",6000],["전라남도 신안군 암태면 당사도리",6000],
-      ["전라남도 신안군 암태면 송곡리",6000],["전라남도 신안군 암태면 신석리",6000],
-      ["전라남도 신안군 암태면 오상리",6000],["전라남도 신안군 암태면 장고리",6000],
-      ["전라남도 신안군 압해읍 가란리",6000],["전라남도 신안군 압해읍 고이리",6000],
-      ["전라남도 신안군 압해읍 매화리",6000],["전라남도 신안군 임자면",6000],
-      ["전라남도 신안군 임자면 재원리",6000],["전라남도 신안군 자은면",6000],
-      ["전라남도 신안군 자은면 구영리",6000],["전라남도 신안군 자은면 대율리",6000],
-      ["전라남도 신안군 자은면 면전리",6000],["전라남도 신안군 자은면 백산리",6000],
-      ["전라남도 신안군 자은면 유각리",6000],["전라남도 신안군 자은면 유천리",6000],
-      ["전라남도 신안군 자은면 장고리",6000],["전라남도 신안군 자은면 진천리",6000],
-      ["전라남도 신안군 장산면",6000],["전라남도 신안군 장산면 공수리",6000],
-      ["전라남도 신안군 장산면 다수리",6000],["전라남도 신안군 장산면 다수리 막금도",6000],
-      ["전라남도 신안군 장산면 대리",6000],["전라남도 신안군 장산면 도창리",6000],
-      ["전라남도 신안군 장산면 마진도리",6000],["전라남도 신안군 장산면 마진도리 율도",6000],
-      ["전라남도 신안군 장산면 오음리",6000],["전라남도 신안군 장산면 팽진리",6000],
-      ["전라남도 신안군 장산면 팽진리 백야도",6000],["전라남도 신안군 증도면 병풍리",6000],
-      ["전라남도 신안군 증도면 병풍리 기점도",6000],["전라남도 신안군 증도면 병풍리 소악도",6000],
-      ["전라남도 신안군 지도읍 선도리",6000],["전라남도 신안군 지도읍 어의리",6000],
-      ["전라남도 신안군 팔금면",6000],["전라남도 신안군 하의면",6000],
-      ["전라남도 신안군 하의면 능산리",6000],["전라남도 신안군 하의면 능산리 대야도",6000],
-      ["전라남도 신안군 하의면 능산리 신도",6000],["전라남도 신안군 하의면 대리",6000],
-      ["전라남도 신안군 하의면 어은리",6000],["전라남도 신안군 하의면 오림리",6000],
-      ["전라남도 신안군 하의면 옥도리",6000],["전라남도 신안군 하의면 웅곡리",6000],
-      ["전라남도 신안군 하의면 후광리",6000],["전라남도 신안군 하의면 후광리 개도",6000],
-      ["전라남도 신안군 하의면 후광리 문병도",6000],["전라남도 신안군 하의면 후광리 장병도",6000],
-      ["전라남도 신안군 흑산면",6000],["전라남도 신안군 흑산면 가거도리",6000],
-      ["전라남도 신안군 흑산면 곤촌리",6000],["전라남도 신안군 흑산면 다물도리",6000],
-      ["전라남도 신안군 흑산면 도목리",6000],["전라남도 신안군 흑산면 마리",6000],
-      ["전라남도 신안군 흑산면 만재도리",6000],["전라남도 신안군 흑산면 비리",6000],
-      ["전라남도 신안군 흑산면 사리",6000],["전라남도 신안군 흑산면 상태도리",6000],
-      ["전라남도 신안군 흑산면 수리",6000],["전라남도 신안군 흑산면 심리",6000],
-      ["전라남도 신안군 흑산면 영산리",6000],["전라남도 신안군 흑산면 예리",6000],
-      ["전라남도 신안군 흑산면 오리",6000],["전라남도 신안군 흑산면 장도리",6000],
-      ["전라남도 신안군 흑산면 죽항리",6000],["전라남도 신안군 흑산면 중태도리",6000],
-      ["전라남도 신안군 흑산면 진리",6000],["전라남도 신안군 흑산면 하태도리",6000],
-      ["전라남도 신안군 흑산면 홍도리",6000],
-      ["전라남도 여수시 경호동",5000],["전라남도 여수시 남면",5000],
-      ["전라남도 여수시 남면 두라리",5000],["전라남도 여수시 남면 두모리",5000],
-      ["전라남도 여수시 남면 심장리",5000],["전라남도 여수시 남면 안도리",5000],
-      ["전라남도 여수시 남면 연도리",5000],["전라남도 여수시 남면 우학리",5000],
-      ["전라남도 여수시 남면 유송리",5000],["전라남도 여수시 남면 횡간리",5000],
-      ["전라남도 여수시 삼산면",5000],["전라남도 여수시 삼산면 거문리",5000],
-      ["전라남도 여수시 삼산면 덕촌리",5000],["전라남도 여수시 삼산면 동도리",5000],
-      ["전라남도 여수시 삼산면 서도리",5000],["전라남도 여수시 삼산면 손죽리",5000],
-      ["전라남도 여수시 삼산면 초도리",5000],["전라남도 여수시 화정면",5000],
-      ["전라남도 여수시 화정면 개도리",5000],["전라남도 여수시 화정면 낭도리",5000],
-      ["전라남도 여수시 화정면 상화리",5000],["전라남도 여수시 화정면 여자리",5000],
-      ["전라남도 여수시 화정면 월호리",5000],["전라남도 여수시 화정면 제도리",5000],
-      ["전라남도 여수시 화정면 하화리",5000],
-      ["전라남도 영광군 낙월면",3000],["전라남도 영광군 낙월면 각이리",3000],
-      ["전라남도 영광군 낙월면 상낙월리",3000],["전라남도 영광군 낙월면 석만리",3000],
-      ["전라남도 영광군 낙월면 송이리",3000],["전라남도 영광군 낙월면 신기리",3000],
-      ["전라남도 영광군 낙월면 영외리",3000],["전라남도 영광군 낙월면 오도리",3000],
-      ["전라남도 영광군 낙월면 월촌리",3000],["전라남도 영광군 낙월면 임병리",3000],
-      ["전라남도 영광군 낙월면 죽도리",3000],["전라남도 영광군 낙월면 하낙월리",3000],
-      ["전라남도 영광군 낙월면 횡도리",3000],
-      ["전라남도 완도군 군외면 당인리",4000],["전라남도 완도군 군외면 당인리 백일도",4000],
-      ["전라남도 완도군 군외면 당인리 서화도",4000],["전라남도 완도군 군외면 당인리 흑일도",4000],
-      ["전라남도 완도군 군외면 불목리",4000],["전라남도 완도군 군외면 불목리 고마도",4000],
-      ["전라남도 완도군 군외면 영풍리",4000],["전라남도 완도군 군외면 영풍리 사후도",4000],
-      ["전라남도 완도군 군외면 황진리 토도",4000],
-      ["전라남도 완도군 금당면",6000],["전라남도 완도군 금당면 가학리",6000],
-      ["전라남도 완도군 금당면 봉동리",6000],["전라남도 완도군 금당면 비견리",6000],
-      ["전라남도 완도군 금당면 삼산리",6000],["전라남도 완도군 금당면 세포리",6000],
-      ["전라남도 완도군 금당면 신흥리",6000],["전라남도 완도군 금당면 울포리",6000],
-      ["전라남도 완도군 금당면 육동리",6000],["전라남도 완도군 금당면 육산리",6000],
-      ["전라남도 완도군 금당면 차우리",6000],["전라남도 완도군 금당면 차우리 허우도",6000],
-      ["전라남도 완도군 금일읍",6000],["전라남도 완도군 금일읍 감목리",6000],
-      ["전라남도 완도군 금일읍 구동리",6000],["전라남도 완도군 금일읍 궁항리",6000],
-      ["전라남도 완도군 금일읍 도장리",6000],["전라남도 완도군 금일읍 동백리",6000],
-      ["전라남도 완도군 금일읍 동백리 황제도",6000],["전라남도 완도군 금일읍 동송리",6000],
-      ["전라남도 완도군 금일읍 사동리",6000],["전라남도 완도군 금일읍 사동리 다랑도",6000],
-      ["전라남도 완도군 금일읍 상화전리",6000],["전라남도 완도군 금일읍 신구리",6000],
-      ["전라남도 완도군 금일읍 신평리",6000],["전라남도 완도군 금일읍 연지리",6000],
-      ["전라남도 완도군 금일읍 용항리",6000],["전라남도 완도군 금일읍 월송리",6000],
-      ["전라남도 완도군 금일읍 일정리",6000],["전라남도 완도군 금일읍 장원리",6000],
-      ["전라남도 완도군 금일읍 장정리",6000],["전라남도 완도군 금일읍 척치리",6000],
-      ["전라남도 완도군 금일읍 척치리 신도",6000],["전라남도 완도군 금일읍 충동리",6000],
-      ["전라남도 완도군 금일읍 충동리 충도",6000],["전라남도 완도군 금일읍 하화전리",6000],
-      ["전라남도 완도군 금일읍 화목리",6000],
-      ["전라남도 완도군 노화읍",4000],["전라남도 완도군 노화읍 고막리",4000],
-      ["전라남도 완도군 노화읍 구목리",4000],["전라남도 완도군 노화읍 구석리",4000],
-      ["전라남도 완도군 노화읍 내리",4000],["전라남도 완도군 노화읍 내리 어룡도",4000],
-      ["전라남도 완도군 노화읍 내리 장구도",4000],["전라남도 완도군 노화읍 넙도",4000],
-      ["전라남도 완도군 노화읍 당산리",4000],["전라남도 완도군 노화읍 당포리",4000],
-      ["전라남도 완도군 노화읍 대당리",4000],["전라남도 완도군 노화읍 도청리",4000],
-      ["전라남도 완도군 노화읍 동고리",4000],["전라남도 완도군 노화읍 동천리",4000],
-      ["전라남도 완도군 노화읍 등산리",4000],["전라남도 완도군 노화읍 등산리 노록도",4000],
-      ["전라남도 완도군 노화읍 미라리",4000],["전라남도 완도군 노화읍 방서리",4000],
-      ["전라남도 완도군 노화읍 방서리 서넙도",4000],["전라남도 완도군 노화읍 방서리 죽굴도",4000],
-      ["전라남도 완도군 노화읍 북고리",4000],["전라남도 완도군 노화읍 삼마리",4000],
-      ["전라남도 완도군 노화읍 석중리",4000],["전라남도 완도군 노화읍 소당리",4000],
-      ["전라남도 완도군 노화읍 신리",4000],["전라남도 완도군 노화읍 신목리",4000],
-      ["전라남도 완도군 노화읍 신양리",4000],["전라남도 완도군 노화읍 신양리 마삭도",4000],
-      ["전라남도 완도군 노화읍 양하리",4000],["전라남도 완도군 노화읍 영등리",4000],
-      ["전라남도 완도군 노화읍 이목리",4000],["전라남도 완도군 노화읍 이포리",4000],
-      ["전라남도 완도군 노화읍 천구리",4000],["전라남도 완도군 노화읍 충도리",4000],
-      ["전라남도 완도군 노화읍 포전리",4000],["전라남도 완도군 보길면",4000],
-      ["전라남도 완도군 보길면 백도리",4000],["전라남도 완도군 보길면 보옥리",4000],
-      ["전라남도 완도군 보길면 부용리",4000],["전라남도 완도군 보길면 부황리",4000],
-      ["전라남도 완도군 보길면 선창리",4000],["전라남도 완도군 보길면 여항리",4000],
-      ["전라남도 완도군 보길면 예송리",4000],["전라남도 완도군 보길면 예송리 예작도",4000],
-      ["전라남도 완도군 보길면 월송리",4000],["전라남도 완도군 보길면 정동리",4000],
-      ["전라남도 완도군 보길면 정자리",4000],["전라남도 완도군 보길면 중리",4000],
-      ["전라남도 완도군 보길면 중통리",4000],["전라남도 완도군 보길면 청별리",4000],
-      ["전라남도 완도군 보길면 통리",4000],["전라남도 완도군 생일면",4000],
-      ["전라남도 완도군 생일면 굴전리",4000],["전라남도 완도군 생일면 금곡리",4000],
-      ["전라남도 완도군 생일면 봉선리",4000],["전라남도 완도군 생일면 봉선리 덕우도",4000],
-      ["전라남도 완도군 생일면 서성리",4000],["전라남도 완도군 생일면 용출리",4000],
-      ["전라남도 완도군 생일면 유서리",4000],["전라남도 완도군 생일면 유촌리",4000],
-      ["전라남도 완도군 소안면",4000],["전라남도 완도군 소안면 가학리",4000],
-      ["전라남도 완도군 소안면 구도리",4000],["전라남도 완도군 소안면 당사리",4000],
-      ["전라남도 완도군 소안면 동진리",4000],["전라남도 완도군 소안면 맹선리",4000],
-      ["전라남도 완도군 소안면 미라리",4000],["전라남도 완도군 소안면 부상리",4000],
-      ["전라남도 완도군 소안면 북암리",4000],["전라남도 완도군 소안면 비동리",4000],
-      ["전라남도 완도군 소안면 비서리",4000],["전라남도 완도군 소안면 비자리",4000],
-      ["전라남도 완도군 소안면 서중리",4000],["전라남도 완도군 소안면 소진리",4000],
-      ["전라남도 완도군 소안면 월항리",4000],["전라남도 완도군 소안면 이목리",4000],
-      ["전라남도 완도군 소안면 이월리",4000],["전라남도 완도군 소안면 진산리",4000],
-      ["전라남도 완도군 소안면 횡간리",4000],["전라남도 완도군 청산면",4000],
-      ["전라남도 완도군 청산면 국산리",4000],["전라남도 완도군 청산면 당락리",4000],
-      ["전라남도 완도군 청산면 도청리",4000],["전라남도 완도군 청산면 동촌리",4000],
-      ["전라남도 완도군 청산면 모도리",4000],["전라남도 완도군 청산면 모도리 동모도",4000],
-      ["전라남도 완도군 청산면 모도리 모북도",4000],["전라남도 완도군 청산면 모도리 서모도",4000],
-      ["전라남도 완도군 청산면 부흥리",4000],["전라남도 완도군 청산면 상동리",4000],
-      ["전라남도 완도군 청산면 신흥리",4000],["전라남도 완도군 청산면 양중리",4000],
-      ["전라남도 완도군 청산면 여서리",4000],["전라남도 완도군 청산면 읍리",4000],
-      ["전라남도 완도군 청산면 지리",4000],["전라남도 완도군 청산면 청계리",4000],
-      ["전라남도 진도군 조도면",6000],["전라남도 진도군 조도면 가사도리",6000],
-      ["전라남도 진도군 조도면 곤우리",6000],["전라남도 진도군 조도면 관매리",6000],
-      ["전라남도 진도군 조도면 관사도리",6000],["전라남도 진도군 조도면 관호리",6000],
-      ["전라남도 진도군 조도면 나배도리",6000],["전라남도 진도군 조도면 내병도리",6000],
-      ["전라남도 진도군 조도면 눌옥도리",6000],["전라남도 진도군 조도면 당도리",6000],
-      ["전라남도 진도군 조도면 대마도리",6000],["전라남도 진도군 조도면 독거도리",6000],
-      ["전라남도 진도군 조도면 동거차도리",6000],["전라남도 진도군 조도면 동구리",6000],
-      ["전라남도 진도군 조도면 맹골도리",6000],["전라남도 진도군 조도면 맹성리",6000],
-      ["전라남도 진도군 조도면 명지리",6000],["전라남도 진도군 조도면 모도리",6000],
-      ["전라남도 진도군 조도면 산행리",6000],["전라남도 진도군 조도면 서거차도리",6000],
-      ["전라남도 진도군 조도면 성남도리",6000],["전라남도 진도군 조도면 소마도리",6000],
-      ["전라남도 진도군 조도면 신육리",6000],["전라남도 진도군 조도면 신전리",6000],
-      ["전라남도 진도군 조도면 여미리",6000],["전라남도 진도군 조도면 옥도리",6000],
-      ["전라남도 진도군 조도면 외병도리",6000],["전라남도 진도군 조도면 유토리",6000],
-      ["전라남도 진도군 조도면 육동리",6000],["전라남도 진도군 조도면 율목리",6000],
-      ["전라남도 진도군 조도면 읍구리",6000],["전라남도 진도군 조도면 죽항도리",6000],
-      ["전라남도 진도군 조도면 진목도리",6000],["전라남도 진도군 조도면 창유리",6000],
-      ["전라남도 진도군 조도면 청등도리",6000],["전라남도 진도군 조도면 활목리",6000],
-      ["경상북도 울릉군 북면",4000],["경상북도 울릉군 북면 나리",4000],
-      ["경상북도 울릉군 북면 나리리",4000],["경상북도 울릉군 북면 천부리",4000],
-      ["경상북도 울릉군 북면 현포리",4000],["경상북도 울릉군 서면",4000],
-      ["경상북도 울릉군 서면 남서리",4000],["경상북도 울릉군 서면 남양리",4000],
-      ["경상북도 울릉군 서면 태하리",4000],["경상북도 울릉군 울릉읍",4000],
-      ["경상북도 울릉군 울릉읍 도동리",4000],["경상북도 울릉군 울릉읍 독도리",4000],
-      ["경상북도 울릉군 울릉읍 사동리",4000],["경상북도 울릉군 울릉읍 저동리",4000],
-      ["경상남도 사천시 마도동",2000],["경상남도 사천시 신수동",2000],
-      ["경상남도 통영시 사량면",3000],["경상남도 통영시 사량면 금평리",3000],
-      ["경상남도 통영시 사량면 돈지리",3000],["경상남도 통영시 사량면 돈지리 수우도",3000],
-      ["경상남도 통영시 사량면 양지리",3000],["경상남도 통영시 사량면 읍덕리",3000],
-      ["경상남도 통영시 산양읍 곤리",3000],["경상남도 통영시 산양읍 연곡리",3000],
-      ["경상남도 통영시 산양읍 저림리",3000],["경상남도 통영시 산양읍 추도리",3000],
-      ["경상남도 통영시 욕지면",3000],["경상남도 통영시 욕지면 노대리",3000],
-      ["경상남도 통영시 욕지면 동항리",3000],["경상남도 통영시 욕지면 두미리",3000],
-      ["경상남도 통영시 욕지면 서산리",3000],["경상남도 통영시 욕지면 연화리",3000],
-      ["경상남도 통영시 용남면 어의리",3000],["경상남도 통영시 용남면 지도리",3000],
-      ["경상남도 통영시 한산면",3000],["경상남도 통영시 한산면 두억리",3000],
-      ["경상남도 통영시 한산면 매죽리",3000],["경상남도 통영시 한산면 비진리",3000],
-      ["경상남도 통영시 한산면 비진리 비진도",3000],["경상남도 통영시 한산면 염호리",3000],
-      ["경상남도 통영시 한산면 용호리",3000],["경상남도 통영시 한산면 창좌리",3000],
-      ["경상남도 통영시 한산면 추봉리",3000],["경상남도 통영시 한산면 하소리",3000]
-    ];
+    const CSV_URL = "./surcharges.csv";
+    const FEE_DISCOUNT = 1000; // DB 원금에서 1,000원 차감 (고객 실제 부담 운임)
+    const DEFAULT_JEJU_BASE_RAW_FEE = 3000; // CSV에 제주 기본 행이 없을 경우 기본값 (3,000 - 1,000 = 2,000원)
 
-    const REGIONS = [
+    const REGION_ORDER = [
       { key: "ALL", label: "전체" },
       { key: "제주특별자치도", label: "제주" },
       { key: "전라남도", label: "전남" },
+      { key: "경상북도", label: "경북" },
       { key: "인천광역시", label: "인천" },
       { key: "경상남도", label: "경남" },
       { key: "전라북도", label: "전북" },
-      { key: "경상북도", label: "경북" },
       { key: "충청남도", label: "충남" },
       { key: "경기도", label: "경기" }
     ];
 
+    const SIDO_SHORT_MAP = {
+      "제주특별자치도": "제주",
+      "전라남도": "전남",
+      "전라북도": "전북",
+      "전북특별자치도": "전북",
+      "인천광역시": "인천",
+      "경상북도": "경북",
+      "경상남도": "경남",
+      "충청남도": "충남",
+      "경기도": "경기"
+    };
+
+    let INDEXED_DATA = [];
     let selectedRegion = "ALL";
 
     const searchInput = document.getElementById("searchInput");
@@ -666,14 +489,16 @@
     const regionChips = document.getElementById("regionChips");
     const resultCount = document.getElementById("resultCount");
     const listWrap = document.getElementById("listWrap");
+    const loadingState = document.getElementById("loadingState");
+    const errorState = document.getElementById("errorState");
     const emptyState = document.getElementById("emptyState");
+    const retryBtn = document.getElementById("retryBtn");
     const topBtn = document.getElementById("topBtn");
 
-    // 시/도 약칭 및 통합명칭 정규화
     function normalizeText(str) {
-      return str
+      return String(str || "")
         .toLowerCase()
-        .replace(/\s+/g, "")
+        .replace(/[\s-]+/g, "")
         .replace(/전남광주통합특별시/g, "전라남도")
         .replace(/전북특별자치도/g, "전라북도")
         .replace(/제주특별자치도|제주도/g, "제주")
@@ -687,16 +512,15 @@
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    // 검색 키워드 하이라이트
-    function highlightAddress(addr, tokens) {
-      let safe = escapeHtml(addr);
+    function highlightText(text, tokens) {
+      let safe = escapeHtml(text);
       if (!tokens.length) return safe;
 
       const sortedTokens = [...tokens]
@@ -711,32 +535,143 @@
       return safe;
     }
 
-    // 사전 정규화 인덱스 생성
-    const INDEXED_DATA = SURCHARGE_LIST.map(([addr, fee]) => {
-      const isJejuBase = addr === "제주특별자치도";
-      const parts = addr.split(" ");
-      return {
-        isJejuBase,
-        sido: parts[0],
-        addr,
-        displayAddr: isJejuBase ? "제주특별자치도 전지역" : addr,
-        fee,
-        norm: isJejuBase
-          ? normalizeText("제주특별자치도 제주시 서귀포시 전지역")
-          : normalizeText(addr)
-      };
-    });
+    function getFeeTierClass(fee) {
+      if (fee <= 2000) return "fee-tier-1";
+      if (fee <= 3000) return "fee-tier-2";
+      if (fee <= 3500) return "fee-tier-3";
+      if (fee <= 4000) return "fee-tier-4";
+      if (fee <= 5000) return "fee-tier-5";
+      return "fee-tier-6";
+    }
 
-    // 지역 필터 칩 생성
+    // CSV 한 줄 파싱 (큰따옴표 감쌈 대응)
+    function parseCsvLine(line) {
+      const cols = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          cols.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    // CSV 텍스트 파싱 및 인덱스 생성
+    function parseSurchargesCsv(csvText) {
+      const cleaned = csvText.replace(/^\uFEFF/, ""); // UTF-8 BOM 제거
+      const lines = cleaned.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length === 0) return [];
+
+      const firstCols = parseCsvLine(lines[0]).map((c) => c.toLowerCase());
+      let pcIdx = firstCols.indexOf("postcode");
+      let areaIdx = firstCols.indexOf("area_name");
+      let feeIdx = firstCols.indexOf("extra_fee");
+      let startRow = 1;
+
+      // 헤더가 없는 CSV일 경우 기본 순서(0, 1, 2) 사용
+      if (pcIdx === -1 || areaIdx === -1 || feeIdx === -1) {
+        pcIdx = 0;
+        areaIdx = 1;
+        feeIdx = 2;
+        startRow = /^\d+$/.test(firstCols[2] || "") ? 0 : 1;
+      }
+
+      const items = [];
+      let hasJejuBase = false;
+
+      for (let i = startRow; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const rawPc = (cols[pcIdx] || "").trim();
+        const rawArea = (cols[areaIdx] || "").trim();
+        const rawFeeNum = parseInt(String(cols[feeIdx] || "").replace(/[^0-9-]/g, ""), 10);
+
+        if (!rawArea || Number.isNaN(rawFeeNum)) continue;
+
+        const customerFee = Math.max(rawFeeNum - FEE_DISCOUNT, 0);
+        const isJejuBase = rawPc === "" && rawArea.startsWith("제주");
+        const postcode = rawPc ? rawPc.padStart(5, "0") : "";
+        const sido = rawArea.split(/\s+/)[0] || "";
+
+        if (isJejuBase) {
+          hasJejuBase = true;
+          items.unshift({
+            isJejuBase: true,
+            postcode: "",
+            sido: "제주특별자치도",
+            sidoShort: "제주",
+            addr: "제주특별자치도",
+            displayAddr: "제주특별자치도 전지역",
+            fee: customerFee,
+            norm: normalizeText("제주특별자치도 제주시 서귀포시 전지역")
+          });
+        } else {
+          items.push({
+            isJejuBase: false,
+            postcode,
+            sido,
+            sidoShort: SIDO_SHORT_MAP[sido] || sido,
+            addr: rawArea,
+            displayAddr: rawArea,
+            fee: customerFee,
+            norm: normalizeText(`${postcode} ${rawArea}`)
+          });
+        }
+      }
+
+      // CSV에 우편번호 없는 제주 기본 행이 빠져 있으면 자동 추가
+      if (!hasJejuBase) {
+        items.unshift({
+          isJejuBase: true,
+          postcode: "",
+          sido: "제주특별자치도",
+          sidoShort: "제주",
+          addr: "제주특별자치도",
+          displayAddr: "제주특별자치도 전지역",
+          fee: Math.max(DEFAULT_JEJU_BASE_RAW_FEE - FEE_DISCOUNT, 0),
+          norm: normalizeText("제주특별자치도 제주시 서귀포시 전지역")
+        });
+      }
+
+      return items;
+    }
+
     function renderChips() {
-      regionChips.innerHTML = REGIONS.map((r) => {
-        const count =
-          r.key === "ALL"
-            ? INDEXED_DATA.length
-            : INDEXED_DATA.filter((item) => item.sido === r.key).length;
-        const activeClass = selectedRegion === r.key ? " active" : "";
-        return `<button type="button" class="chip${activeClass}" data-region="${r.key}">${r.label} (${count})</button>`;
-      }).join("");
+      const existingSidos = new Set(INDEXED_DATA.map((item) => item.sido));
+      const regions = REGION_ORDER.filter(
+        (r) => r.key === "ALL" || existingSidos.has(r.key)
+      );
+
+      // REGION_ORDER에 없는 신규 시/도가 CSV에 추가된 경우 자동 표시
+      existingSidos.forEach((sido) => {
+        if (!regions.some((r) => r.key === sido)) {
+          regions.push({ key: sido, label: SIDO_SHORT_MAP[sido] || sido });
+        }
+      });
+
+      regionChips.innerHTML = regions
+        .map((r) => {
+          const count =
+            r.key === "ALL"
+              ? INDEXED_DATA.length
+              : INDEXED_DATA.filter((item) => item.sido === r.key).length;
+          const activeClass = selectedRegion === r.key ? " active" : "";
+          return `<button type="button" class="chip${activeClass}" data-region="${escapeHtml(r.key)}">${escapeHtml(r.label)} (${count})</button>`;
+        })
+        .join("");
 
       regionChips.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -747,7 +682,6 @@
       });
     }
 
-    // 실시간 필터링 및 렌더링
     function renderList() {
       const rawQuery = searchInput.value.trim();
       clearBtn.classList.toggle("visible", rawQuery.length > 0);
@@ -766,17 +700,19 @@
         return normTokens.every((tok) => item.norm.includes(tok));
       });
 
-      // 제주 일반 지번 주소(예: 제주시 애월읍, 서귀포시 중문동) 검색 시
-      // 세부 제주 도서에 해당하지 않더라도 '제주 전지역 (+2,000원)' 안내 카드 자동 표시
+      // 제주 일반 우편번호(63xxx) 또는 제주/서귀포 지역명 검색 시
+      // 5개 특수 도서에 해당하지 않더라도 '제주특별자치도 전지역 (+2,000원)' 카드 자동 표시
       if (
         filtered.length === 0 &&
         normTokens.length > 0 &&
         (selectedRegion === "ALL" || selectedRegion === "제주특별자치도")
       ) {
+        const isJejuPostcode =
+          normTokens.length === 1 && /^63\d{0,3}$/.test(normTokens[0]);
         const mentionsJeju = normTokens.some(
           (tok) => tok.includes("제주") || tok.includes("서귀포")
         );
-        if (mentionsJeju) {
+        if (isJejuPostcode || mentionsJeju) {
           const jejuBaseItem = INDEXED_DATA.find((item) => item.isJejuBase);
           if (jejuBaseItem) filtered = [jejuBaseItem];
         }
@@ -797,31 +733,65 @@
       const html = filtered
         .map((item) => {
           const feeText = `+${item.fee.toLocaleString()}원`;
+          const feeClass = getFeeTierClass(item.fee);
+
           if (item.isJejuBase) {
             return `
               <div class="item-card jeju-base-card">
                 <div class="item-info">
                   <span class="item-sido">제주특별자치도</span>
-                  <div class="item-addr">${highlightAddress(item.displayAddr, rawTokens)}</div>
+                  <div class="item-addr">${highlightText(item.displayAddr, rawTokens)}</div>
                   <div class="item-sub">❗우도·가파·마라·추자 별도 운임 적용</div>
                 </div>
-                <span class="fee-badge fee-${item.fee}">${feeText}</span>
+                <span class="fee-badge ${feeClass}">${feeText}</span>
               </div>
             `;
           }
+
           return `
             <div class="item-card">
               <div class="item-info">
-                <span class="item-sido">${escapeHtml(item.sido)}</span>
-                <div class="item-addr">${highlightAddress(item.displayAddr, rawTokens)}</div>
+                <div class="item-top">
+                  <span class="item-postcode">${highlightText(item.postcode, rawTokens)}</span>
+                  <span class="item-sido-tag">${escapeHtml(item.sidoShort)}</span>
+                </div>
+                <div class="item-addr-sub">${highlightText(item.displayAddr, rawTokens)}</div>
               </div>
-              <span class="fee-badge fee-${item.fee}">${feeText}</span>
+              <span class="fee-badge ${feeClass}">${feeText}</span>
             </div>
           `;
         })
         .join("");
 
       listWrap.innerHTML = html;
+    }
+
+    async function loadSurcharges() {
+      loadingState.classList.add("visible");
+      errorState.classList.remove("visible");
+      emptyState.classList.remove("visible");
+      listWrap.innerHTML = "";
+      resultCount.textContent = "불러오는 중...";
+
+      try {
+        const res = await fetch(CSV_URL, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        INDEXED_DATA = parseSurchargesCsv(text);
+
+        if (INDEXED_DATA.length === 0) {
+          throw new Error("CSV 데이터가 비어 있습니다.");
+        }
+
+        loadingState.classList.remove("visible");
+        renderChips();
+        renderList();
+      } catch (err) {
+        console.error("surcharges.csv 로드 실패:", err);
+        loadingState.classList.remove("visible");
+        errorState.classList.add("visible");
+        resultCount.textContent = "데이터 로드 실패";
+      }
     }
 
     searchInput.addEventListener("input", renderList);
@@ -831,6 +801,8 @@
       renderList();
       searchInput.focus();
     });
+
+    retryBtn.addEventListener("click", loadSurcharges);
 
     window.addEventListener(
       "scroll",
@@ -844,8 +816,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    renderChips();
-    renderList();
+    loadSurcharges();
   </script>
 </body>
 </html>
