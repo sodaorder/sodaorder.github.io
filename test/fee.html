@@ -18,9 +18,7 @@
       --text-muted: #8b95a1;
       --border: #e5e8eb;
       --primary: #2563eb;
-      --warn-bg: #fff8eb;
-      --warn-border: #fde68a;
-      --warn-text: #92400e;
+      --jibun-blue: #4f6f96;
     }
 
     * {
@@ -58,22 +56,6 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
-    }
-
-    /* 우편번호 기준 안내 박스 */
-    .notice-box {
-      margin: 12px 16px 4px;
-      padding: 12px 14px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 12px;
-      font-size: 12.8px;
-      color: var(--warn-text);
-      line-height: 1.5;
-    }
-
-    .notice-box strong {
-      font-weight: 700;
     }
 
     /* 상단 고정 검색 영역 */
@@ -123,7 +105,7 @@
 
     #searchInput::placeholder {
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 14.2px;
     }
 
     #clearBtn {
@@ -256,7 +238,14 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--text-sub);
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    /* 지번 보조표기 (톤다운된 파란색) */
+    .item-jibun-hint {
+      color: var(--jibun-blue);
+      font-weight: 500;
+      margin-left: 3px;
     }
 
     /* 제주 기본 카드 전용 텍스트 */
@@ -381,11 +370,6 @@
       <h1>제주 및 도서산간 추가운임 안내</h1>
     </header>
 
-    <div class="notice-box">
-      상세지역 관계없이 <strong>일치하는 우편번호 기준</strong>으로 추가운임 발생합니다.<br />
-      잘못 부여된 운임이라 생각되면 채팅문의 부탁드립니다.
-    </div>
-
     <div class="search-sticky">
       <div class="search-input-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -395,7 +379,7 @@
         <input
           type="search"
           id="searchInput"
-          placeholder="우편번호 5자리로 검색해 주세요 (예: 23100, 59137)"
+          placeholder="우편번호 5자리 혹은 도로명 주소로 검색해주세요."
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
@@ -427,18 +411,18 @@
     </div>
 
     <div class="state-box" id="emptyState">
-      <div class="state-title">일치하는 도서산간 우편번호가 없습니다</div>
+      <div class="state-title">일치하는 도서산간 지역이 없습니다</div>
       <div class="state-desc">
         추가운임이 부과되지 않는 일반 배송 지역입니다.<br />
-        우편번호 5자리를 정확히 입력했는지 다시 한번 확인해 주세요.
+        우편번호 5자리 또는 도로명 주소를 정확히 입력했는지 다시 한번 확인해 주세요.
       </div>
     </div>
 
     <footer class="footer-note">
-      · 표시된 도로명 주소는 해당 우편번호의 대표 지역이며, 같은 우편번호 내 모든 주소에 동일 운임이 적용됩니다.<br />
+      · 우편번호와 도로명 주소(동·읍·면·리 포함) 기준으로 도서산간 추가운임이 적용됩니다.<br />
       · 제주 전지역은 기본 +2,000원이며, 제주 일부 도서(우도·가파·마라·추자)는 별도 운임이 적용됩니다.<br />
       · 합배송(기존 주문과 묶음 배송) 건은 추가운임이 중복 청구되지 않습니다.<br />
-      · 실제 주문서 작성 시 입력하신 우편번호 기준으로 최종 운임이 자동 반영됩니다.
+      · 실제 주문서 작성 시 입력하신 주소 기준으로 최종 운임이 자동 반영됩니다.
     </footer>
   </div>
 
@@ -448,6 +432,7 @@
     const CSV_URL = "./surcharges.csv";
     const FEE_DISCOUNT = 1000; // DB 원금에서 1,000원 차감 (고객 실제 부담 운임)
     const DEFAULT_JEJU_BASE_RAW_FEE = 3000; // CSV에 제주 기본 행이 없을 경우 기본값 (3,000 - 1,000 = 2,000원)
+    const BATCH_SIZE = 120; // 모바일 스크롤 최적화용 1회 렌더링 단위
 
     const REGION_ORDER = [
       { key: "ALL", label: "전체" },
@@ -461,6 +446,34 @@
       { key: "경기도", label: "경기" }
     ];
 
+    // CSV의 약칭(경기, 전남 등)과 정식 명칭 모두 동일 필터 키로 매핑
+    const SIDO_CANONICAL_MAP = {
+      "제주": "제주특별자치도",
+      "제주도": "제주특별자치도",
+      "제주특별자치도": "제주특별자치도",
+      "전남": "전라남도",
+      "전라남도": "전라남도",
+      "전남광주통합특별시": "전라남도",
+      "경북": "경상북도",
+      "경상북도": "경상북도",
+      "인천": "인천광역시",
+      "인천광역시": "인천광역시",
+      "경남": "경상남도",
+      "경상남도": "경상남도",
+      "전북": "전라북도",
+      "전라북도": "전라북도",
+      "전북특별자치도": "전라북도",
+      "충남": "충청남도",
+      "충청남도": "충청남도",
+      "경기": "경기도",
+      "경기도": "경기도",
+      "강원": "강원특별자치도",
+      "강원도": "강원특별자치도",
+      "강원특별자치도": "강원특별자치도",
+      "충북": "충청북도",
+      "충청북도": "충청북도"
+    };
+
     const SIDO_SHORT_MAP = {
       "제주특별자치도": "제주",
       "전라남도": "전남",
@@ -470,11 +483,16 @@
       "경상북도": "경북",
       "경상남도": "경남",
       "충청남도": "충남",
-      "경기도": "경기"
+      "충청북도": "충북",
+      "경기도": "경기",
+      "강원특별자치도": "강원"
     };
 
     let INDEXED_DATA = [];
     let selectedRegion = "ALL";
+    let currentFiltered = [];
+    let currentRawTokens = [];
+    let renderedCount = 0;
 
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
@@ -491,16 +509,18 @@
       return String(str || "")
         .toLowerCase()
         .replace(/[\s-]+/g, "")
-        .replace(/전남광주통합특별시/g, "전라남도")
-        .replace(/전북특별자치도/g, "전라북도")
+        .replace(/전남광주통합특별시/g, "전남")
+        .replace(/전북특별자치도/g, "전북")
         .replace(/제주특별자치도|제주도/g, "제주")
         .replace(/인천광역시/g, "인천")
         .replace(/경기도/g, "경기")
         .replace(/충청남도/g, "충남")
+        .replace(/충청북도/g, "충북")
         .replace(/전라북도/g, "전북")
         .replace(/전라남도/g, "전남")
         .replace(/경상북도/g, "경북")
-        .replace(/경상남도/g, "경남");
+        .replace(/경상남도/g, "경남")
+        .replace(/강원특별자치도|강원도/g, "강원");
     }
 
     function escapeHtml(str) {
@@ -562,7 +582,7 @@
       return cols;
     }
 
-    // CSV 텍스트 파싱 및 인덱스 생성
+    // CSV 텍스트 파싱 및 인덱스 생성 (6컬럼 신형 + 3컬럼 구형 모두 호환)
     function parseSurchargesCsv(csvText) {
       const cleaned = csvText.replace(/^\uFEFF/, ""); // UTF-8 BOM 제거
       const lines = cleaned.split(/\r?\n/).filter((l) => l.trim().length > 0);
@@ -570,15 +590,21 @@
 
       const firstCols = parseCsvLine(lines[0]).map((c) => c.toLowerCase());
       let pcIdx = firstCols.indexOf("postcode");
+      let dongIdx = firstCols.indexOf("dong_eup_myeon");
+      let riIdx = firstCols.indexOf("ri_name");
+      let roadIdx = firstCols.indexOf("road_name");
       let areaIdx = firstCols.indexOf("area_name");
       let feeIdx = firstCols.indexOf("extra_fee");
       let startRow = 1;
 
-      // 헤더가 없는 CSV일 경우 기본 순서(0, 1, 2) 사용
+      // 헤더가 없는 구형 3컬럼 CSV일 경우 기본 순서(0, 1, 2) 사용
       if (pcIdx === -1 || areaIdx === -1 || feeIdx === -1) {
         pcIdx = 0;
         areaIdx = 1;
         feeIdx = 2;
+        dongIdx = -1;
+        riIdx = -1;
+        roadIdx = -1;
         startRow = /^\d+$/.test(firstCols[2] || "") ? 0 : 1;
       }
 
@@ -588,6 +614,9 @@
       for (let i = startRow; i < lines.length; i++) {
         const cols = parseCsvLine(lines[i]);
         const rawPc = (cols[pcIdx] || "").trim();
+        const rawDong = dongIdx >= 0 ? (cols[dongIdx] || "").trim() : "";
+        const rawRi = riIdx >= 0 ? (cols[riIdx] || "").trim() : "";
+        const rawRoad = roadIdx >= 0 ? (cols[roadIdx] || "").trim() : "";
         const rawArea = (cols[areaIdx] || "").trim();
         const rawFeeNum = parseInt(String(cols[feeIdx] || "").replace(/[^0-9-]/g, ""), 10);
 
@@ -596,7 +625,14 @@
         const customerFee = Math.max(rawFeeNum - FEE_DISCOUNT, 0);
         const isJejuBase = rawPc === "" && rawArea.startsWith("제주");
         const postcode = rawPc ? rawPc.padStart(5, "0") : "";
-        const sido = rawArea.split(/\s+/)[0] || "";
+
+        const rawFirstWord = rawArea.split(/\s+/)[0] || "";
+        const sido = SIDO_CANONICAL_MAP[rawFirstWord] || rawFirstWord;
+        const sidoShort = SIDO_SHORT_MAP[sido] || rawFirstWord;
+
+        // 지번 보조표기: (동읍면) 또는 (동읍면 리명)
+        const jibunParts = [rawDong, rawRi].filter(Boolean);
+        const jibunHint = jibunParts.length > 0 ? `(${jibunParts.join(" ")})` : "";
 
         if (isJejuBase) {
           hasJejuBase = true;
@@ -607,6 +643,7 @@
             sidoShort: "제주",
             addr: "제주특별자치도",
             displayAddr: "제주특별자치도 전지역",
+            jibunHint: "",
             fee: customerFee,
             norm: normalizeText("제주특별자치도 제주시 서귀포시 전지역")
           });
@@ -615,11 +652,12 @@
             isJejuBase: false,
             postcode,
             sido,
-            sidoShort: SIDO_SHORT_MAP[sido] || sido,
+            sidoShort,
             addr: rawArea,
             displayAddr: rawArea,
+            jibunHint,
             fee: customerFee,
-            norm: normalizeText(`${postcode} ${rawArea}`)
+            norm: normalizeText(`${postcode} ${rawArea} ${rawDong} ${rawRi} ${rawRoad}`)
           });
         }
       }
@@ -633,6 +671,7 @@
           sidoShort: "제주",
           addr: "제주특별자치도",
           displayAddr: "제주특별자치도 전지역",
+          jibunHint: "",
           fee: Math.max(DEFAULT_JEJU_BASE_RAW_FEE - FEE_DISCOUNT, 0),
           norm: normalizeText("제주특별자치도 제주시 서귀포시 전지역")
         });
@@ -661,7 +700,7 @@
               ? INDEXED_DATA.length
               : INDEXED_DATA.filter((item) => item.sido === r.key).length;
           const activeClass = selectedRegion === r.key ? " active" : "";
-          return `<button type="button" class="chip${activeClass}" data-region="${escapeHtml(r.key)}">${escapeHtml(r.label)} (${count})</button>`;
+          return `<button type="button" class="chip${activeClass}" data-region="${escapeHtml(r.key)}">${escapeHtml(r.label)} (${count.toLocaleString()})</button>`;
         })
         .join("");
 
@@ -672,6 +711,48 @@
           renderList();
         });
       });
+    }
+
+    function buildCardHtml(item, rawTokens) {
+      const feeText = `+${item.fee.toLocaleString()}원`;
+      const feeClass = getFeeTierClass(item.fee);
+
+      if (item.isJejuBase) {
+        return `
+          <div class="item-card jeju-base-card">
+            <div class="item-info">
+              <div class="item-addr">${highlightText(item.displayAddr, rawTokens)}</div>
+              <div class="item-sub">❗우도·가파·마라·추자 별도 운임 적용</div>
+            </div>
+            <span class="fee-badge ${feeClass}">${feeText}</span>
+          </div>
+        `;
+      }
+
+      const jibunHtml = item.jibunHint
+        ? ` <span class="item-jibun-hint">${highlightText(item.jibunHint, rawTokens)}</span>`
+        : "";
+
+      return `
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-top">
+              <span class="item-postcode">${highlightText(item.postcode, rawTokens)}</span>
+              <span class="item-sido-tag">${escapeHtml(item.sidoShort)}</span>
+            </div>
+            <div class="item-addr-sub">${highlightText(item.displayAddr, rawTokens)}${jibunHtml}</div>
+          </div>
+          <span class="fee-badge ${feeClass}">${feeText}</span>
+        </div>
+      `;
+    }
+
+    function appendNextBatch() {
+      if (renderedCount >= currentFiltered.length) return;
+      const nextSlice = currentFiltered.slice(renderedCount, renderedCount + BATCH_SIZE);
+      const html = nextSlice.map((item) => buildCardHtml(item, currentRawTokens)).join("");
+      listWrap.insertAdjacentHTML("beforeend", html);
+      renderedCount += nextSlice.length;
     }
 
     function renderList() {
@@ -693,7 +774,7 @@
       });
 
       // 제주 일반 우편번호(63xxx) 또는 제주/서귀포 지역명 검색 시
-      // 5개 특수 도서에 해당하지 않더라도 '제주특별자치도 전지역 (+2,000원)' 카드 자동 표시
+      // 특수 도서에 해당하지 않더라도 '제주특별자치도 전지역 (+2,000원)' 카드 자동 표시
       if (
         filtered.length === 0 &&
         normTokens.length > 0 &&
@@ -712,49 +793,20 @@
 
       resultCount.innerHTML = `${
         rawQuery || selectedRegion !== "ALL" ? "검색 결과" : "전체"
-      } <strong>${filtered.length}</strong>개 지역`;
+      } <strong>${filtered.length.toLocaleString()}</strong>개 지역`;
+
+      currentFiltered = filtered;
+      currentRawTokens = rawTokens;
+      renderedCount = 0;
+      listWrap.innerHTML = "";
 
       if (filtered.length === 0) {
-        listWrap.innerHTML = "";
         emptyState.classList.add("visible");
         return;
       }
 
       emptyState.classList.remove("visible");
-
-      const html = filtered
-        .map((item) => {
-          const feeText = `+${item.fee.toLocaleString()}원`;
-          const feeClass = getFeeTierClass(item.fee);
-
-          if (item.isJejuBase) {
-            return `
-              <div class="item-card jeju-base-card">
-                <div class="item-info">
-                  <div class="item-addr">${highlightText(item.displayAddr, rawTokens)}</div>
-                  <div class="item-sub">❗우도·가파·마라·추자 별도 운임 적용</div>
-                </div>
-                <span class="fee-badge ${feeClass}">${feeText}</span>
-              </div>
-            `;
-          }
-
-          return `
-            <div class="item-card">
-              <div class="item-info">
-                <div class="item-top">
-                  <span class="item-postcode">${highlightText(item.postcode, rawTokens)}</span>
-                  <span class="item-sido-tag">${escapeHtml(item.sidoShort)}</span>
-                </div>
-                <div class="item-addr-sub">${highlightText(item.displayAddr, rawTokens)}</div>
-              </div>
-              <span class="fee-badge ${feeClass}">${feeText}</span>
-            </div>
-          `;
-        })
-        .join("");
-
-      listWrap.innerHTML = html;
+      appendNextBatch();
     }
 
     async function loadSurcharges() {
@@ -799,6 +851,13 @@
       "scroll",
       () => {
         topBtn.classList.toggle("visible", window.scrollY > 320);
+
+        if (
+          renderedCount < currentFiltered.length &&
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 400
+        ) {
+          appendNextBatch();
+        }
       },
       { passive: true }
     );
