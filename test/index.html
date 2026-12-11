@@ -135,7 +135,7 @@
 
           <div class="form-group">
             <label>수령인 성함 <span style="color:red;">*</span></label>
-            <input type="text" id="receiverName" required placeholder="수령인 성함 입력">
+            <input type="text" id="receiverName" required minlength="2" placeholder="수령인 성함 입력">
           </div>
 
           <div class="form-group">
@@ -284,13 +284,14 @@
       return currentOrder.isCombined === null || currentOrder.isCombined === undefined || currentOrder.isCombined === "";
     }
 
-    // 우편번호(5자리) + 지번주소 기준 도서산간 추가운임 조회 (is_combined가 빈값일 때만 동작)
-    async function updateIslandSurchargeNotice(postcodeVal, jibunVal) {
+    // 우편번호(5자리) + 지번주소 + 도로명주소 기준 도서산간 추가운임 조회 (is_combined가 빈값일 때만 동작)
+    async function updateIslandSurchargeNotice(postcodeVal, jibunVal, roadVal = "") {
       const noticeBox = document.getElementById("islandNoticeBox");
       const cleanZip = String(postcodeVal || "").trim();
       const cleanJibun = String(jibunVal || "").trim();
+      const cleanRoad = String(roadVal || document.getElementById("addressBase")?.value || "").trim();
 
-      if (!isCombinedEmpty() || (!cleanZip && !cleanJibun)) {
+      if (!isCombinedEmpty() || (!cleanZip && !cleanJibun && !cleanRoad)) {
         currentExtraFee = 0;
         noticeBox.style.display = "none";
         return;
@@ -299,7 +300,8 @@
       try {
         const extraFee = await callRpc("calculate_island_surcharge", {
           p_postcode: cleanZip,
-          p_jibun_address: cleanJibun
+          p_jibun_address: cleanJibun,
+          p_road_address: cleanRoad
         });
 
         const parsedExtra = Number(extraFee) || 0;
@@ -403,8 +405,8 @@
           if (addr.memo) document.getElementById("memo").value = addr.memo;
 
           // 이전 주소가 불러와졌고 is_combined가 빈값이라면 도서산간 여부 즉시 확인
-          if (addr.postcode || addr.addressJibun) {
-            await updateIslandSurchargeNotice(addr.postcode, addr.addressJibun);
+          if (addr.postcode || addr.addressJibun || addr.addressBase) {
+            await updateIslandSurchargeNotice(addr.postcode, addr.addressJibun, addr.addressBase);
           }
         }
 
@@ -431,7 +433,7 @@
           document.getElementById("addressDetail").focus();
 
           // 주소 확정 직후 도서산간 추가운임 조회
-          await updateIslandSurchargeNotice(data.zonecode, jibunAddr);
+          await updateIslandSurchargeNotice(data.zonecode, jibunAddr, selectedAddr);
         }
       }).open();
     }
@@ -450,6 +452,11 @@
 
       if (!depositorName || !receiverName || !phone || !postcode || !addressBase || !addressDetail) {
         showModal("필수 입력 항목을 모두 작성해 주세요.");
+        return;
+      }
+
+      if (receiverName.length < 2) {
+        showModal("수령인 성함은 2글자 이상 입력해 주세요.");
         return;
       }
 
